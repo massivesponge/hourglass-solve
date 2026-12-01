@@ -7,8 +7,8 @@ SIMULATIONS = 1_000_000_000
 GAME_TIME_COST = 10 # minutes average
 LOWER_TIME_COST = 10 # minutes average
 
-LOWER_XP = np.array([0, 1100, 2640, 4680] + [7800 + 3000 * (i - 4) for i in range(4, 20)])
-WIN_XP = np.array([4200, 5675, 5190, 5688] + [6600] * 16)
+LOWER_XP = np.array([0, 1100, 2640, 4680])  # streak 4+: 7800 + 3000 * (streak - 4)
+WIN_XP = np.array([4200, 5675, 5190, 5688])  # streak 4+: 6600
 
 @jit(nopython=True)
 def simulate(streak_goal, winrate):
@@ -21,13 +21,13 @@ def simulate(streak_goal, winrate):
         win = np.random.random() < winrate
         sim_time += GAME_TIME_COST
         if win:
-            xp += WIN_XP[min(streak, 19)]
+            xp += WIN_XP[streak] if streak < 4 else 6600
             streak += 1
         else:
             xp += 700
             streak = 0
         if streak >= streak_goal:
-            xp += LOWER_XP[min(streak, 19)]
+            xp += LOWER_XP[streak] if streak < 4 else 7800 + 3000 * (streak - 4)
             streak = 0
             sim_time += LOWER_TIME_COST
     return xp
