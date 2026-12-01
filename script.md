@@ -37,7 +37,7 @@ Every level requires 12,600 xp, (after level 100)
 a Loss gives 700 xp
 
 a Win (with 0 streak) = 4200 xp
-a Win (with 1 streak) = 5675 xp
+a Win (with 1 streak) = 4675 xp
 a Win (with 2 streak) = 5190 xp
 a Win (with 3 streak) = 5688 xp
 a Win (with >= 4 streak) = 6600 xp

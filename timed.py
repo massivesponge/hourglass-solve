@@ -8,7 +8,7 @@ GAME_TIME_COST = 10 # minutes average
 LOWER_TIME_COST = 10 # minutes average
 
 LOWER_XP = np.array([0, 1100, 2640, 4680])  # streak 4+: 7800 + 3000 * (streak - 4)
-WIN_XP = np.array([4200, 5675, 5190, 5688])  # streak 4+: 6600
+WIN_XP = np.array([4200, 4675, 5190, 5688])  # streak 4+: 6600
 
 @jit(nopython=True)
 def simulate(streak_goal, winrate):
